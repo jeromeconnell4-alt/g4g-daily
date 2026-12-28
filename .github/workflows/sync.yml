@@ -29,6 +29,10 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then sleep 75; fi
           curl -fsS -m 90 --retry 3 --retry-delay 30 --retry-all-errors "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
       - name: Save the live deals list
+        # Hostinger sometimes refuses connections from GitHub's servers for a few minutes.
+        # That is not an error worth an email: the next run (within the hour) tries again,
+        # and the website itself pulls new days from GitHub on its own timer.
+        continue-on-error: true
         run: |
           set -e
           sleep 5
@@ -43,6 +47,7 @@ jobs:
           print(len(offers), 'live deals')
           PY
       - name: Commit if changed
+        continue-on-error: true
         run: |
           if [ -n "$(git status --porcelain daily/current.json)" ]; then
             git config user.name "G4G site sync"
