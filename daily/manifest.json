@@ -1,11 +1,11 @@
 {
  "date": "2026-12-27",
- "offers_sha256": "6ddcc3d05eff439770067f56ce006636e4e06524ea615cd39ef1fd68f84bc656",
+ "offers_sha256": "148471cb9a6abdd73d001f12d4d83d0b0f18532f79d44f1a8021a06b70fe4abb",
  "count": 219,
  "pdf": "roundup.pdf",
  "captions": [
   "Test caption one",
   "Test caption two"
  ],
- "note": "TEST - applied to a draft copy only"
+ "note": "TEST - deliberately broken"
 }
