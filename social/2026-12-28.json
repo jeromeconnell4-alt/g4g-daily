@@ -53,5 +53,93 @@
     "official": false,
     "posted": "2026-12-27",
     "notes": "Unclear: no ticket price shown. Posted by the property's own Instagram account; verified-badge status not confirmed, so official left false."
+  },
+  {
+    "property": "Caesars Palace (Hell's Kitchen)",
+    "what": "$79.95 lunch prix fixe headlined by Beef Wellington",
+    "when": "Sunday-Thursday through March 1",
+    "requirements": "not listed",
+    "post_url": "https://www.instagram.com/reel/DhdkqluORWe/",
+    "account": "@caesarspalace",
+    "official": true,
+    "posted": "2026-12-27",
+    "notes": "Posted by the property's own verified Instagram account. Not in daily/current.json (Dec 27, 220 offers)."
+  },
+  {
+    "property": "Rio Las Vegas",
+    "what": "New Year's Eve rooftop celebrations at High Stakes Vegas (Chef James Trees, 50th floor) and VooDoo Lounge with rooftop fireworks party access",
+    "when": "Thursday Dec 31",
+    "requirements": "not listed",
+    "post_url": "https://www.instagram.com/p/DhegDirjTjV/",
+    "account": "@riovegas",
+    "official": true,
+    "posted": "2026-12-27",
+    "notes": "Unclear: no ticket prices or times shown in post. Posted by the property's own verified Instagram account. Not in daily/current.json."
+  },
+  {
+    "property": "Circa Las Vegas (Legacy Club)",
+    "what": "Countdown in the Clouds New Year's Eve: three-hour open bar, live DJ, panoramic views, midnight champagne toast; limited tickets",
+    "when": "Thursday Dec 31, 7 PM",
+    "requirements": "Ticket required; price not listed",
+    "post_url": "https://www.instagram.com/reel/DheG6ITvc1m/",
+    "account": "@legacyclubvegas",
+    "official": false,
+    "posted": "2026-12-27",
+    "notes": "Unclear: no ticket price shown. Posted by Legacy Club's own account (not verified-badge) with @circalasvegas as co-author. Not in daily/current.json."
+  },
+  {
+    "property": "Treasure Island (The Cove)",
+    "what": "Half-price games (duckpin bowling, golf sims, arcade) on Wednesdays",
+    "when": "Wednesdays",
+    "requirements": "not listed",
+    "post_url": "https://www.instagram.com/p/DhdjlPgDeWT/",
+    "account": "@tivegas",
+    "official": false,
+    "posted": "2026-12-27",
+    "notes": "Posted by the property's own Instagram account; verified-badge status not confirmed, so official left false. Regular game prices not shown. Not in daily/current.json."
+  },
+  {
+    "property": "Club Fortune North Las Vegas (Baskets Restaurant)",
+    "what": "Stuffed baked potatoes (pork, chicken or beef) for $8.99",
+    "when": "As posted Dec 27; end date not listed",
+    "requirements": "not listed",
+    "post_url": "https://www.instagram.com/p/DhdhWV4ETms/",
+    "account": "@clubfortunenorthlv",
+    "official": false,
+    "posted": "2026-12-27",
+    "notes": "Posted by the property's own Instagram account; verified-badge status not confirmed, so official left false. Not in daily/current.json."
+  },
+  {
+    "property": "Timbers Bar & Grill",
+    "what": "New Year's Eve party: $5 well drinks, Bud/Bud Light pints and house wines; $6 Modelo pints, Teremana and Jagermeister; free midnight champagne toast; hourly multiplayer races to win up to $100 in free play",
+    "when": "Thursday Dec 31, 6 PM to 2 AM",
+    "requirements": "not listed",
+    "post_url": "https://www.instagram.com/p/DhdpeQ6AbKh/",
+    "account": "@timbersgaming",
+    "official": true,
+    "posted": "2026-12-27",
+    "notes": "Terms read from the post graphic via media-understanding; account shows as verified. NYE event was first flagged image-only on 2026-12-18; terms now confirmed. Not in daily/current.json. Top free-play prize is a chance to win, not a guarantee."
+  },
+  {
+    "property": "The Bar (Drink Dine Play, seven Las Vegas locations)",
+    "what": "Earn $100 in free play on Sundays; on Mondays half the points are required to earn the same $100 free play",
+    "when": "Sundays 8 AM-8 PM; Mondays 5-7 PM",
+    "requirements": "Points required; exact threshold not listed (ask bartender)",
+    "post_url": "https://www.instagram.com/p/DhYgb4iBW9Z/",
+    "account": "@thebarlv",
+    "official": false,
+    "posted": "2026-12-27",
+    "notes": "First reported 2026-12-22 and still not in daily/current.json; reposted Dec 27. Posted by the chain's own Instagram account; verified-badge status not confirmed, so official left false."
+  },
+  {
+    "property": "The Bar (Drink Dine Play, seven Las Vegas locations)",
+    "what": "New Year's Eve with complimentary party favors, midnight champagne toast for guests, and a filet-with-shrimp dinner special",
+    "when": "Thursday Dec 31; all seven locations open 24/7",
+    "requirements": "Dinner special price not listed",
+    "post_url": "https://www.instagram.com/p/DhcB2ywGjRC/",
+    "account": "@thebarlv",
+    "official": false,
+    "posted": "2026-12-26",
+    "notes": "Unclear: no price for the dinner special. Posted by the chain's own Instagram account; verified-badge status not confirmed, so official left false. Not in daily/current.json."
   }
 ]
