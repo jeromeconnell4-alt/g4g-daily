@@ -1,0 +1,51 @@
+name: Site sync
+
+# Keeps gambleforgains.com and this repository in step:
+#  1. nudges the website to check for a new day's files (it applies them only if every safety check passes)
+#  2. saves a copy of the live deals list to daily/current.json, so the morning roundup starts from what is live
+on:
+  push:
+    paths:
+      - 'daily/manifest.json'
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nudge the website
+        run: |
+          curl -fsS -m 120 "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
+      - name: Save the live deals list
+        run: |
+          set -e
+          sleep 5
+          curl -fsS -m 60 -H 'Cache-Control: no-cache' "https://www.gambleforgains.com/wp-json/g4g-sync/v1/current?t=$(date +%s)" -o /tmp/current.json
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open('/tmp/current.json'))
+          offers = d.get('offers')
+          if not isinstance(offers, list) or len(offers) < 50:
+              sys.exit('live list looks wrong; not saving')
+          json.dump(d, open('daily/current.json', 'w'), ensure_ascii=False, indent=0)
+          print(len(offers), 'live deals')
+          PY
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain daily/current.json)" ]; then
+            git config user.name "G4G site sync"
+            git config user.email "admin@gambleforgains.com"
+            git add daily/current.json
+            git commit -m "Live deals list $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
