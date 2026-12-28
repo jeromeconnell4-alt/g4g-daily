@@ -27,12 +27,12 @@ jobs:
         run: |
           # GitHub's public API can take about a minute to show a brand-new commit
           if [ "${{ github.event_name }}" = "push" ]; then sleep 75; fi
-          curl -fsS -m 120 "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
+          curl -fsS -m 90 --retry 3 --retry-delay 30 --retry-all-errors "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
       - name: Save the live deals list
         run: |
           set -e
           sleep 5
-          curl -fsS -m 60 -H 'Cache-Control: no-cache' "https://www.gambleforgains.com/wp-json/g4g-sync/v1/current?t=$(date +%s)" -o /tmp/current.json
+          curl -fsS -m 60 --retry 3 --retry-delay 30 --retry-all-errors -H 'Cache-Control: no-cache' "https://www.gambleforgains.com/wp-json/g4g-sync/v1/current?t=$(date +%s)" -o /tmp/current.json
           python3 - <<'PY'
           import json, sys
           d = json.load(open('/tmp/current.json'))
