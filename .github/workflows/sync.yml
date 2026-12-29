@@ -46,13 +46,39 @@ jobs:
           json.dump(d, open('daily/current.json', 'w'), ensure_ascii=False, indent=0)
           print(len(offers), 'live deals')
           PY
+      - name: Check the website's email
+        # Writes daily/health.json (only changes when something real changes).
+        # If the website's email is broken, this step fails on purpose so GitHub emails the owner,
+        # because the website itself can't send an alert when its email is down.
+        id: health
+        continue-on-error: true
+        run: |
+          curl -fsS -m 30 --retry 2 --retry-delay 20 --retry-all-errors "https://www.gambleforgains.com/wp-json/g4g-sync/v1/health?t=$(date +%s)" -o /tmp/health.json || { echo "health check unreachable"; exit 0; }
+          python3 - <<'PY'
+          import json, datetime
+          h = json.load(open('/tmp/health.json'))
+          s = h.get('last_sync') or {}
+          ok_t, fail_t = h.get('mail_last_ok') or '', h.get('mail_last_fail') or ''
+          mail_ok = not (fail_t and fail_t > ok_t)
+          out = {'last_sync_date': s.get('date'), 'last_sync_ok': s.get('ok'), 'last_sync_status': s.get('status'),
+                 'team_mail': s.get('team_mail'), 'site_email_working': mail_ok, 'last_email_failure': fail_t}
+          json.dump(out, open('daily/health.json', 'w'), indent=1)
+          print(out)
+          open('/tmp/alert', 'w').write('1' if not mail_ok else '')
+          PY
       - name: Commit if changed
         continue-on-error: true
         run: |
-          if [ -n "$(git status --porcelain daily/current.json)" ]; then
+          if [ -n "$(git status --porcelain daily/current.json daily/health.json)" ]; then
             git config user.name "G4G site sync"
             git config user.email "admin@gambleforgains.com"
-            git add daily/current.json
+            git add daily/current.json daily/health.json
             git commit -m "Live deals list $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
+          fi
+      - name: Alert if the website's email is down
+        run: |
+          if [ -s /tmp/alert ]; then
+            echo "::error::The website's email is failing (likely the mailbox password in WP Mail SMTP). Site emails, including the roundup to Mauricio, are not going out."
+            exit 1
           fi
