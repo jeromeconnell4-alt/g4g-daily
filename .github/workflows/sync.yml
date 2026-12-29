@@ -61,7 +61,7 @@ jobs:
           ok_t, fail_t = h.get('mail_last_ok') or '', h.get('mail_last_fail') or ''
           mail_ok = not (fail_t and fail_t > ok_t)
           out = {'last_sync_date': s.get('date'), 'last_sync_ok': s.get('ok'), 'last_sync_status': s.get('status'),
-                 'team_mail': s.get('team_mail'), 'site_email_working': mail_ok, 'last_email_failure': fail_t}
+                 'team_mail': s.get('team_mail'), 'last_sync_error': s.get('error', ''), 'site_email_working': mail_ok, 'last_email_failure': fail_t}
           json.dump(out, open('daily/health.json', 'w'), indent=1)
           print(out)
           open('/tmp/alert', 'w').write('1' if not mail_ok else '')
