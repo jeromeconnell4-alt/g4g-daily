@@ -3,12 +3,14 @@ name: Site sync
 # Keeps gambleforgains.com and this repository in step:
 #  1. nudges the website to check for a new day's files (it applies them only if every safety check passes)
 #  2. saves a copy of the live deals list to daily/current.json, so the morning roundup starts from what is live
+# Calls to the website carry the shared secret (repository secret G4G_SYNC_SECRET); the value never appears in this file.
+# Runs every 2 hours plus right after each morning roundup.
 on:
   push:
     paths:
       - 'daily/manifest.json'
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,10 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Nudge the website
+        env:
+          G4G_SYNC_SECRET: ${{ secrets.G4G_SYNC_SECRET }}
         run: |
           # GitHub's public API can take about a minute to show a brand-new commit
           if [ "${{ github.event_name }}" = "push" ]; then sleep 75; fi
-          curl -fsS -m 90 --retry 3 --retry-delay 30 --retry-all-errors "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
+          curl -fsS -m 90 --retry 3 --retry-delay 30 --retry-all-errors -H "X-G4G-Secret: $G4G_SYNC_SECRET" "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo "ping failed"
       - name: Save the live deals list
         # Hostinger sometimes refuses connections from GitHub's servers for a few minutes.
         # That is not an error worth an email: the next run (within the hour) tries again,
@@ -52,8 +56,10 @@ jobs:
         # because the website itself can't send an alert when its email is down.
         id: health
         continue-on-error: true
+        env:
+          G4G_SYNC_SECRET: ${{ secrets.G4G_SYNC_SECRET }}
         run: |
-          curl -fsS -m 30 --retry 2 --retry-delay 20 --retry-all-errors "https://www.gambleforgains.com/wp-json/g4g-sync/v1/health?t=$(date +%s)" -o /tmp/health.json || { echo "health check unreachable"; exit 0; }
+          curl -fsS -m 30 --retry 2 --retry-delay 20 --retry-all-errors -H "X-G4G-Secret: $G4G_SYNC_SECRET" "https://www.gambleforgains.com/wp-json/g4g-sync/v1/health?t=$(date +%s)" -o /tmp/health.json || { echo "health check unreachable"; exit 0; }
           python3 - <<'PY'
           import json, datetime
           h = json.load(open('/tmp/health.json'))
