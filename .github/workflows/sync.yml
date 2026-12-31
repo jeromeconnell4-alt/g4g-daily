@@ -1,7 +1,7 @@
 name: Site sync
 
 # Keeps gambleforgains.com and this repository in step:
-#  1. nudges the website to check for a new day's files (it applies them only if every safety check passes)
+#  1. sends the day's files to the website (it applies them only if every safety check passes)
 #  2. saves a copy of the live deals list to daily/current.json, so the morning roundup starts from what is live
 # Calls to the website's sync addresses carry GitHub's short-lived signed pass (OIDC), which the website verifies.
 # No password or token is stored for this.
@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: '7 */2 * * *'
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test run: the website checks the files but changes nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,19 +32,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Nudge the website
+      - name: Send the day's files to the website
+        # GitHub sends the files itself, signed with its pass, so the website never needs to read GitHub
+        # (or hold a token). The website runs every safety check before changing anything.
+        env:
+          TEST: ${{ github.event.inputs.test == 'true' && '1' || '' }}
         run: |
           PASS=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://www.gambleforgains.com" | python3 -c 'import json,sys;print(json.load(sys.stdin)["value"])')
           echo "::add-mask::$PASS"
-          # GitHub's public API can take about a minute to show a brand-new commit
-          if [ "${{ github.event_name }}" = "push" ]; then sleep 75; fi
-          code=$(curl -sS -m 90 --retry 3 --retry-delay 30 -o /tmp/ping.json -w "%{http_code}" -H "Authorization: Bearer $PASS" "https://www.gambleforgains.com/wp-json/g4g-sync/v1/ping?t=$(date +%s)" || echo 000)
-          echo "ping HTTP $code: $(cat /tmp/ping.json 2>/dev/null)"
-          if [ "$code" = "401" ] || [ "$code" = "403" ]; then echo "::error::The website refused GitHub's signed pass on the sync address."; exit 1; fi
+          python3 - <<'PY'
+          import json, base64, os
+          m = json.load(open('daily/manifest.json'))
+          paths = ['daily/manifest.json', 'daily/offers.json', 'daily/' + m.get('pdf', 'roundup.pdf')]
+          body = {'sha': os.environ['GITHUB_SHA'], 'files': {p: base64.b64encode(open(p, 'rb').read()).decode() for p in paths}}
+          if os.environ.get('TEST'):
+              body['test'] = 1
+          json.dump(body, open('/tmp/push.json', 'w'))
+          print('sending', ', '.join(paths), '(test run)' if body.get('test') else '')
+          PY
+          code=$(curl -sS -m 120 --retry 2 --retry-delay 30 -o /tmp/push_out.json -w "%{http_code}" -H "Authorization: Bearer $PASS" -H "Content-Type: application/json" --data-binary @/tmp/push.json "https://www.gambleforgains.com/wp-json/g4g-sync/v1/push?t=$(date +%s)" || echo 000)
+          echo "push HTTP $code: $(cat /tmp/push_out.json 2>/dev/null)"
+          if [ "$code" = "401" ] || [ "$code" = "403" ]; then echo "::error::The website refused GitHub's signed pass."; exit 1; fi
       - name: Save the live deals list
         # Hostinger sometimes refuses connections from GitHub's servers for a few minutes.
-        # That is not an error worth an email: the next run (within the hour) tries again,
-        # and the website itself pulls new days from GitHub on its own timer.
+        # That is not an error worth an email: the next run (within 2 hours) tries again,
+        # and every run sends the day's files again, so a missed update catches up.
         continue-on-error: true
         run: |
           set -e
