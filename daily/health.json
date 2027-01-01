@@ -1,8 +1,8 @@
 {
- "last_sync_date": "2026-12-31",
+ "last_sync_date": "2027-01-01",
  "last_sync_ok": true,
  "last_sync_status": "applied",
- "team_mail": null,
+ "team_mail": true,
  "last_sync_error": "",
  "site_email_working": true,
  "last_email_failure": ""
