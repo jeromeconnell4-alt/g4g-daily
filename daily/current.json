@@ -1,6 +1,6 @@
 {
 "date": "2026-12-31",
-"modified": "2026-12-31 19:34:13",
+"modified": "2026-12-31 20:03:48",
 "count": 190,
 "offers": [
 {
@@ -56,13 +56,13 @@
 "k": "food",
 "c": "Palms A.Y.C.E. Buffet",
 "a": "Off-Strip",
-"t": "All-you-can-eat Lobster Nights, plus a Christmas Eve and Day feast",
-"d": "All-you-can-eat lobster and snow crab dinner on Wednesday and Thursday nights for $79.99. On Dec 24 and 25 the buffet serves a holiday prime rib and lobster feast for $79.99 ($59.99 for kids 3-11).",
-"w": "Lobster: Wed & Thu 3-10 PM. Christmas feast: Dec 24 3-10 PM, Dec 25 4-10 PM",
+"t": "All-you-can-eat Lobster Nights, Wednesday and Thursday",
+"d": "All-you-can-eat lobster and snow crab dinner on Wednesday and Thursday nights for $79.99.",
+"w": "Wed & Thu 3-10 PM",
 "r": "Reservations recommended for lobster nights",
 "u": "https://www.palms.com/dining/ayce-buffet",
 "id": 79,
-"ck": "2026-12-29",
+"ck": "2026-12-31",
 "f": 0
 },
 {
@@ -1518,13 +1518,13 @@
 "a": "Off-Strip",
 "t": "Giving Away the House",
 "d": "Preliminary drawings award five $1,000 free play prizes, building to a grand prize of a new valley home (about $400K) or $150K in free play.",
-"w": "Next drawing Sat Dec 26, 6 PM; grand prize drawing Mar 6, 2027",
+"w": "Drawings every other Saturday at 6 PM (Jan 9, Jan 23, Feb 6, Feb 20); grand prize drawing Sat Mar 6, 2027, 6 PM",
 "e": "2027-03-06",
 "r": "Rio Rewards. Activate entries by 5:45 PM on drawing day.",
 "u": "https://www.riolasvegas.com/rio-events/giving-away-the-house",
 "f": 0,
 "id": 77,
-"ck": "2026-12-21"
+"ck": "2026-12-31"
 },
 {
 "k": "food",
